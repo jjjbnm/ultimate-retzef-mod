@@ -10,9 +10,11 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.item.equipment.ArmorMaterial;
 import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.item.equipment.EquipmentAssets;
@@ -32,6 +34,23 @@ public class UltimateRetzefMod implements ModInitializer {
     public static final Item SAPPHIRE = registerItem("sapphire", new Item.Properties());
     public static final Item RETZEFIUM = registerItem("retzefium", new Item.Properties());
 
+    // Custom pickaxes use separate mining speeds while sharing the correct harvest thresholds.
+    // Retzefium is added to INCORRECT_FOR_DIAMOND_TOOL, so diamond-tier tools cannot harvest it.
+    // Vanilla netherite uses INCORRECT_FOR_NETHERITE_TOOL and can still harvest it.
+    private static final ToolMaterial RUBY_TOOL_MATERIAL = new ToolMaterial(
+            BlockTags.INCORRECT_FOR_DIAMOND_TOOL, 1200, 7.0F, 2.0F, 18, ItemTags.REPAIRS_IRON_ARMOR);
+    private static final ToolMaterial SAPPHIRE_TOOL_MATERIAL = new ToolMaterial(
+            BlockTags.INCORRECT_FOR_DIAMOND_TOOL, 1750, 8.5F, 2.5F, 22, ItemTags.REPAIRS_DIAMOND_ARMOR);
+    private static final ToolMaterial RETZEFIUM_TOOL_MATERIAL = new ToolMaterial(
+            BlockTags.INCORRECT_FOR_NETHERITE_TOOL, 3000, 12.0F, 3.0F, 25, ItemTags.REPAIRS_NETHERITE_ARMOR);
+
+    public static final Item RUBY_PICKAXE = registerItem("ruby_pickaxe",
+            new Item.Properties().pickaxe(RUBY_TOOL_MATERIAL, 1.0F, -2.8F));
+    public static final Item SAPPHIRE_PICKAXE = registerItem("sapphire_pickaxe",
+            new Item.Properties().pickaxe(SAPPHIRE_TOOL_MATERIAL, 1.0F, -2.8F));
+    public static final Item RETZEFIUM_PICKAXE = registerItem("retzefium_pickaxe",
+            new Item.Properties().pickaxe(RETZEFIUM_TOOL_MATERIAL, 1.0F, -2.8F));
+
     private static final ResourceKey<net.minecraft.world.item.equipment.EquipmentAsset> RUBY_EQUIPMENT =
             ResourceKey.create(EquipmentAssets.ROOT_ID, Identifier.fromNamespaceAndPath(MOD_ID, "ruby"));
     private static final ArmorMaterial RUBY_ARMOR = new ArmorMaterial(
@@ -49,7 +68,7 @@ public class UltimateRetzefMod implements ModInitializer {
     public static final Item RUBY_BOOTS = registerItem("ruby_boots",
             new Item.Properties().humanoidArmor(RUBY_ARMOR, ArmorType.BOOTS));
 
-    // Pickaxe mining tiers are defined by vanilla block tags; hardness increases by ore rarity.
+    // Existing ore and block definitions are preserved.
     public static final Block RUBY_ORE = registerBlock("ruby_ore",
             BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(3.0F, 3.0F).requiresCorrectToolForDrops());
     public static final Block SAPPHIRE_ORE = registerBlock("sapphire_ore",
@@ -93,6 +112,6 @@ public class UltimateRetzefMod implements ModInitializer {
         addOreFeature("ruby_ore");
         addOreFeature("sapphire_ore");
         addOreFeature("retzefium_ore");
-        LOGGER.info("Ultimate Retzef Mod 1.0.5 loaded: ores, mining tiers, drops and Ruby armor!");
+        LOGGER.info("Ultimate Retzef Mod 1.0.5 loaded: ores, custom pickaxes, mining tiers, drops and Ruby armor!");
     }
 }
