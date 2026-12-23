@@ -32,7 +32,6 @@ public class UltimateRetzefMod implements ModInitializer {
     public static final Item SAPPHIRE = registerItem("sapphire", new Item.Properties());
     public static final Item RETZEFIUM = registerItem("retzefium", new Item.Properties());
 
-    // Ruby armor is stronger than iron but remains below diamond.
     private static final ResourceKey<net.minecraft.world.item.equipment.EquipmentAsset> RUBY_EQUIPMENT =
             ResourceKey.create(EquipmentAssets.ROOT_ID, Identifier.fromNamespaceAndPath(MOD_ID, "ruby"));
     private static final ArmorMaterial RUBY_ARMOR = new ArmorMaterial(
@@ -41,7 +40,6 @@ public class UltimateRetzefMod implements ModInitializer {
             12, SoundEvents.ARMOR_EQUIP_DIAMOND, 0.0F, 0.0F,
             ItemTags.REPAIRS_IRON_ARMOR, RUBY_EQUIPMENT
     );
-
     public static final Item RUBY_HELMET = registerItem("ruby_helmet",
             new Item.Properties().humanoidArmor(RUBY_ARMOR, ArmorType.HELMET));
     public static final Item RUBY_CHESTPLATE = registerItem("ruby_chestplate",
@@ -51,12 +49,13 @@ public class UltimateRetzefMod implements ModInitializer {
     public static final Item RUBY_BOOTS = registerItem("ruby_boots",
             new Item.Properties().humanoidArmor(RUBY_ARMOR, ArmorType.BOOTS));
 
+    // Pickaxe mining tiers are defined by vanilla block tags; hardness increases by ore rarity.
     public static final Block RUBY_ORE = registerBlock("ruby_ore",
             BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(3.0F, 3.0F).requiresCorrectToolForDrops());
     public static final Block SAPPHIRE_ORE = registerBlock("sapphire_ore",
-            BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(3.0F, 3.0F).requiresCorrectToolForDrops());
-    public static final Block RETZEFIUM_ORE = registerBlock("retzefium_ore",
             BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(3.5F, 3.0F).requiresCorrectToolForDrops());
+    public static final Block RETZEFIUM_ORE = registerBlock("retzefium_ore",
+            BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(4.5F, 3.0F).requiresCorrectToolForDrops());
 
     public static final Block RUBY_BLOCK = registerBlock("ruby_block",
             BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(5.0F, 6.0F).requiresCorrectToolForDrops());
@@ -94,6 +93,6 @@ public class UltimateRetzefMod implements ModInitializer {
         addOreFeature("ruby_ore");
         addOreFeature("sapphire_ore");
         addOreFeature("retzefium_ore");
-        LOGGER.info("Ultimate Retzef Mod loaded: ores and Ruby armor registered!");
+        LOGGER.info("Ultimate Retzef Mod 1.0.5 loaded: ores, mining tiers, drops and Ruby armor!");
     }
 }
