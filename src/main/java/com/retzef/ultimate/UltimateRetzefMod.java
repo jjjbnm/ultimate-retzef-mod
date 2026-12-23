@@ -15,6 +15,7 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.BundleItem;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
@@ -38,6 +39,7 @@ public class UltimateRetzefMod implements ModInitializer {
     public static final Item RUBY = registerItem("ruby", new Item.Properties());
     public static final Item SAPPHIRE = registerItem("sapphire", new Item.Properties());
     public static final Item RETZEFIUM = registerItem("retzefium", new Item.Properties());
+    public static final Item RETZEF_POUCH = registerBundle("retzef_pouch");
 
     private static final TagKey<Block> INCORRECT_FOR_RUBY_TOOL = TagKey.create(
             Registries.BLOCK, Identifier.fromNamespaceAndPath(MOD_ID, "incorrect_for_ruby_tool"));
@@ -127,6 +129,12 @@ public class UltimateRetzefMod implements ModInitializer {
     public static final Block RETZEFIUM_BLOCK = registerBlock("retzefium_block",
             BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).strength(5.0F, 6.0F).requiresCorrectToolForDrops());
 
+    private static Item registerBundle(String name) {
+        Identifier id = Identifier.fromNamespaceAndPath(MOD_ID, name);
+        ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, id);
+        return Registry.register(BuiltInRegistries.ITEM, id, new BundleItem(new Item.Properties().stacksTo(1).setId(itemKey)));
+    }
+
     private static Item registerItem(String name, Item.Properties properties) {
         Identifier id = Identifier.fromNamespaceAndPath(MOD_ID, name);
         ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, id);
@@ -168,6 +176,7 @@ public class UltimateRetzefMod implements ModInitializer {
             entries.accept(new ItemStack(RETZEFIUM_BLOCK), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
         });
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(entries -> {
+            entries.accept(new ItemStack(RETZEF_POUCH), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
             entries.accept(new ItemStack(RUBY_PICKAXE), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
             entries.accept(new ItemStack(SAPPHIRE_PICKAXE), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
             entries.accept(new ItemStack(RETZEFIUM_PICKAXE), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
