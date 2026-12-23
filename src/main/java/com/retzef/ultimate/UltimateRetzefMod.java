@@ -4,6 +4,7 @@ import java.util.Map;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
+import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -14,6 +15,7 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.item.equipment.ArmorMaterial;
@@ -35,11 +37,9 @@ public class UltimateRetzefMod implements ModInitializer {
     public static final Item SAPPHIRE = registerItem("sapphire", new Item.Properties());
     public static final Item RETZEFIUM = registerItem("retzefium", new Item.Properties());
 
-    // Ruby can harvest diamond-tier blocks, but not Sapphire or Retzefium.
     private static final TagKey<Block> INCORRECT_FOR_RUBY_TOOL = TagKey.create(
             Registries.BLOCK, Identifier.fromNamespaceAndPath(MOD_ID, "incorrect_for_ruby_tool"));
 
-    // Custom pickaxes use separate mining speeds while preserving the intended harvest thresholds.
     private static final ToolMaterial RUBY_TOOL_MATERIAL = new ToolMaterial(
             INCORRECT_FOR_RUBY_TOOL, 1200, 7.0F, 2.0F, 18, ItemTags.REPAIRS_IRON_ARMOR);
     private static final ToolMaterial SAPPHIRE_TOOL_MATERIAL = new ToolMaterial(
@@ -71,7 +71,6 @@ public class UltimateRetzefMod implements ModInitializer {
     public static final Item RUBY_BOOTS = registerItem("ruby_boots",
             new Item.Properties().humanoidArmor(RUBY_ARMOR, ArmorType.BOOTS));
 
-    // Existing ore and block definitions are preserved.
     public static final Block RUBY_ORE = registerBlock("ruby_ore",
             BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(3.0F, 3.0F).requiresCorrectToolForDrops());
     public static final Block SAPPHIRE_ORE = registerBlock("sapphire_ore",
@@ -110,11 +109,41 @@ public class UltimateRetzefMod implements ModInitializer {
                 GenerationStep.Decoration.UNDERGROUND_ORES, key);
     }
 
+    private static void registerCreativeInventory() {
+        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.INGREDIENTS).register(entries -> {
+            entries.add(RUBY);
+            entries.add(SAPPHIRE);
+            entries.add(RETZEFIUM);
+        });
+        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.NATURAL_BLOCKS).register(entries -> {
+            entries.add(RUBY_ORE);
+            entries.add(SAPPHIRE_ORE);
+            entries.add(RETZEFIUM_ORE);
+        });
+        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.BUILDING_BLOCKS).register(entries -> {
+            entries.add(RUBY_BLOCK);
+            entries.add(SAPPHIRE_BLOCK);
+            entries.add(RETZEFIUM_BLOCK);
+        });
+        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(entries -> {
+            entries.add(RUBY_PICKAXE);
+            entries.add(SAPPHIRE_PICKAXE);
+            entries.add(RETZEFIUM_PICKAXE);
+        });
+        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.COMBAT).register(entries -> {
+            entries.add(RUBY_HELMET);
+            entries.add(RUBY_CHESTPLATE);
+            entries.add(RUBY_LEGGINGS);
+            entries.add(RUBY_BOOTS);
+        });
+    }
+
     @Override
     public void onInitialize() {
+        registerCreativeInventory();
         addOreFeature("ruby_ore");
         addOreFeature("sapphire_ore");
         addOreFeature("retzefium_ore");
-        LOGGER.info("Ultimate Retzef Mod 1.0.5 loaded: ores, custom pickaxes, mining tiers, drops and Ruby armor!");
+        LOGGER.info("Ultimate Retzef Mod 1.1.0 loaded: ores, recipes, creative tabs, custom pickaxes and Ruby armor!");
     }
 }

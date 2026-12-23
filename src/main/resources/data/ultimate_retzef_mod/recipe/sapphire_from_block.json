@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "ultimate_retzef_mod:sapphire_block"
+    }
+  ],
+  "result": {
+    "id": "ultimate_retzef_mod:sapphire",
+    "count": 9
+  }
+}
