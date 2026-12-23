@@ -1,6 +1,1 @@
-{
-  "parent": "minecraft:item/handheld",
-  "textures": {
-    "layer0": "minecraft:item/iron_shovel"
-  }
-}
+{"parent":"minecraft:item/handheld","textures":{"layer0":"ultimate_retzef_mod:item/ruby_shovel"}}

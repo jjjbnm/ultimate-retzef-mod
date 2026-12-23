@@ -1,6 +1,1 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "ultimate_retzef_mod:item/retzefium"
-  }
-}
+{"parent":"minecraft:item/generated","textures":{"layer0":"ultimate_retzef_mod:item/retzefium"}}

@@ -1,6 +1,1 @@
-{
-  "parent": "minecraft:item/handheld",
-  "textures": {
-    "layer0": "ultimate_retzef_mod:item/retzefium_pickaxe"
-  }
-}
+{"parent":"minecraft:item/handheld","textures":{"layer0":"ultimate_retzef_mod:item/retzefium_pickaxe"}}
