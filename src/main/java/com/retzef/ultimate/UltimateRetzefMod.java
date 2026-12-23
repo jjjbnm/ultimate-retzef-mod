@@ -257,6 +257,6 @@ public class UltimateRetzefMod implements ModInitializer {
         addOreFeature("ruby_ore");
         addOreFeature("sapphire_ore");
         addOreFeature("retzefium_ore");
-        LOGGER.info("Ultimate Retzef Mod 1.1.0 loaded: ores, recipes, creative tabs, custom pickaxes and Ruby armor!");
+        LOGGER.info("Ultimate Retzef Mod 2.0.0 loaded: ores, tools, armor, decorative blocks and pouch!");
     }
 }
