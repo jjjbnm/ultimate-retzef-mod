@@ -12,6 +12,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ToolMaterial;
@@ -34,11 +35,13 @@ public class UltimateRetzefMod implements ModInitializer {
     public static final Item SAPPHIRE = registerItem("sapphire", new Item.Properties());
     public static final Item RETZEFIUM = registerItem("retzefium", new Item.Properties());
 
-    // Custom pickaxes use separate mining speeds while sharing the correct harvest thresholds.
-    // Retzefium is added to INCORRECT_FOR_DIAMOND_TOOL, so diamond-tier tools cannot harvest it.
-    // Vanilla netherite uses INCORRECT_FOR_NETHERITE_TOOL and can still harvest it.
+    // Ruby can harvest diamond-tier blocks, but not Sapphire or Retzefium.
+    private static final TagKey<Block> INCORRECT_FOR_RUBY_TOOL = TagKey.create(
+            Registries.BLOCK, Identifier.fromNamespaceAndPath(MOD_ID, "incorrect_for_ruby_tool"));
+
+    // Custom pickaxes use separate mining speeds while preserving the intended harvest thresholds.
     private static final ToolMaterial RUBY_TOOL_MATERIAL = new ToolMaterial(
-            BlockTags.INCORRECT_FOR_DIAMOND_TOOL, 1200, 7.0F, 2.0F, 18, ItemTags.REPAIRS_IRON_ARMOR);
+            INCORRECT_FOR_RUBY_TOOL, 1200, 7.0F, 2.0F, 18, ItemTags.REPAIRS_IRON_ARMOR);
     private static final ToolMaterial SAPPHIRE_TOOL_MATERIAL = new ToolMaterial(
             BlockTags.INCORRECT_FOR_DIAMOND_TOOL, 1750, 8.5F, 2.5F, 22, ItemTags.REPAIRS_DIAMOND_ARMOR);
     private static final ToolMaterial RETZEFIUM_TOOL_MATERIAL = new ToolMaterial(

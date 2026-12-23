@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "#minecraft:incorrect_for_diamond_tool",
+    "ultimate_retzef_mod:sapphire_ore",
+    "ultimate_retzef_mod:sapphire_block"
+  ]
+}
