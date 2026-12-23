@@ -16,6 +16,8 @@ import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.item.equipment.ArmorMaterial;
@@ -111,30 +113,30 @@ public class UltimateRetzefMod implements ModInitializer {
 
     private static void registerCreativeInventory() {
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.INGREDIENTS).register(entries -> {
-            entries.add(RUBY);
-            entries.add(SAPPHIRE);
-            entries.add(RETZEFIUM);
+            entries.accept(new ItemStack(RUBY), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            entries.accept(new ItemStack(SAPPHIRE), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            entries.accept(new ItemStack(RETZEFIUM), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
         });
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.NATURAL_BLOCKS).register(entries -> {
-            entries.add(RUBY_ORE);
-            entries.add(SAPPHIRE_ORE);
-            entries.add(RETZEFIUM_ORE);
+            entries.accept(new ItemStack(RUBY_ORE), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            entries.accept(new ItemStack(SAPPHIRE_ORE), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            entries.accept(new ItemStack(RETZEFIUM_ORE), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
         });
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.BUILDING_BLOCKS).register(entries -> {
-            entries.add(RUBY_BLOCK);
-            entries.add(SAPPHIRE_BLOCK);
-            entries.add(RETZEFIUM_BLOCK);
+            entries.accept(new ItemStack(RUBY_BLOCK), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            entries.accept(new ItemStack(SAPPHIRE_BLOCK), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            entries.accept(new ItemStack(RETZEFIUM_BLOCK), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
         });
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(entries -> {
-            entries.add(RUBY_PICKAXE);
-            entries.add(SAPPHIRE_PICKAXE);
-            entries.add(RETZEFIUM_PICKAXE);
+            entries.accept(new ItemStack(RUBY_PICKAXE), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            entries.accept(new ItemStack(SAPPHIRE_PICKAXE), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            entries.accept(new ItemStack(RETZEFIUM_PICKAXE), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
         });
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.COMBAT).register(entries -> {
-            entries.add(RUBY_HELMET);
-            entries.add(RUBY_CHESTPLATE);
-            entries.add(RUBY_LEGGINGS);
-            entries.add(RUBY_BOOTS);
+            entries.accept(new ItemStack(RUBY_HELMET), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            entries.accept(new ItemStack(RUBY_CHESTPLATE), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            entries.accept(new ItemStack(RUBY_LEGGINGS), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            entries.accept(new ItemStack(RUBY_BOOTS), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
         });
     }
 
