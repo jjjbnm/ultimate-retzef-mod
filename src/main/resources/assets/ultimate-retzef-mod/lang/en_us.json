@@ -1,0 +1,15 @@
+{
+  "itemGroup.ultimate-retzef-mod.main": "Ultimate Retzef",
+  "item.ultimate-retzef-mod.ruby": "Ruby",
+  "item.ultimate-retzef-mod.sapphire": "Sapphire",
+  "item.ultimate-retzef-mod.retzefium_ingot": "Retzefium Ingot",
+  "block.ultimate-retzef-mod.ruby_ore": "Ruby Ore",
+  "block.ultimate-retzef-mod.deepslate_ruby_ore": "Deepslate Ruby Ore",
+  "block.ultimate-retzef-mod.sapphire_ore": "Sapphire Ore",
+  "block.ultimate-retzef-mod.deepslate_sapphire_ore": "Deepslate Sapphire Ore",
+  "block.ultimate-retzef-mod.retzefium_ore": "Retzefium Ore",
+  "block.ultimate-retzef-mod.deepslate_retzefium_ore": "Deepslate Retzefium Ore",
+  "block.ultimate-retzef-mod.ruby_block": "Ruby Block",
+  "block.ultimate-retzef-mod.sapphire_block": "Sapphire Block",
+  "block.ultimate-retzef-mod.retzefium_block": "Retzefium Block"
+}

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "ultimate-retzef-mod:retzefium_ingot"
+        }
+      ]
+    }
+  ]
+}

@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "id": "ultimate_retzef_mod",
+  "id": "ultimate-retzef-mod",
   "version": "${version}",
   "name": "Ultimate Retzef Mod",
-  "description": "A vanilla-style all-in-one Minecraft adventure mod.",
+  "description": "A vanilla-style expansion adding Ruby, Sapphire and Retzefium.",
   "authors": ["Retzef Studio"],
-  "license": "All-Rights-Reserved",
+  "license": "MIT",
   "environment": "*",
   "entrypoints": {
     "main": ["com.retzef.ultimate.UltimateRetzefMod"]
   },
   "depends": {
-    "fabricloader": ">=0.18.0",
+    "fabricloader": ">=0.18.1",
     "minecraft": "~1.21.11",
     "java": ">=21",
     "fabric-api": "*"
