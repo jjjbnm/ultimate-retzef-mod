@@ -56,6 +56,22 @@ public class UltimateRetzefMod implements ModInitializer {
     public static final Item RETZEFIUM_PICKAXE = registerItem("retzefium_pickaxe",
             new Item.Properties().pickaxe(RETZEFIUM_TOOL_MATERIAL, 1.0F, -2.8F));
 
+    // Complete tool sets for the three existing materials.
+    public static final Item RUBY_SWORD = registerItem("ruby_sword", new Item.Properties().sword(RUBY_TOOL_MATERIAL, 3.0F, -2.4F));
+    public static final Item RUBY_AXE = registerItem("ruby_axe", new Item.Properties().axe(RUBY_TOOL_MATERIAL, 6.0F, -3.1F));
+    public static final Item RUBY_SHOVEL = registerItem("ruby_shovel", new Item.Properties().shovel(RUBY_TOOL_MATERIAL, 1.5F, -3.0F));
+    public static final Item RUBY_HOE = registerItem("ruby_hoe", new Item.Properties().hoe(RUBY_TOOL_MATERIAL, -2.0F, -1.0F));
+
+    public static final Item SAPPHIRE_SWORD = registerItem("sapphire_sword", new Item.Properties().sword(SAPPHIRE_TOOL_MATERIAL, 3.0F, -2.4F));
+    public static final Item SAPPHIRE_AXE = registerItem("sapphire_axe", new Item.Properties().axe(SAPPHIRE_TOOL_MATERIAL, 6.0F, -3.1F));
+    public static final Item SAPPHIRE_SHOVEL = registerItem("sapphire_shovel", new Item.Properties().shovel(SAPPHIRE_TOOL_MATERIAL, 1.5F, -3.0F));
+    public static final Item SAPPHIRE_HOE = registerItem("sapphire_hoe", new Item.Properties().hoe(SAPPHIRE_TOOL_MATERIAL, -2.0F, -1.0F));
+
+    public static final Item RETZEFIUM_SWORD = registerItem("retzefium_sword", new Item.Properties().sword(RETZEFIUM_TOOL_MATERIAL, 3.0F, -2.4F));
+    public static final Item RETZEFIUM_AXE = registerItem("retzefium_axe", new Item.Properties().axe(RETZEFIUM_TOOL_MATERIAL, 6.0F, -3.1F));
+    public static final Item RETZEFIUM_SHOVEL = registerItem("retzefium_shovel", new Item.Properties().shovel(RETZEFIUM_TOOL_MATERIAL, 1.5F, -3.0F));
+    public static final Item RETZEFIUM_HOE = registerItem("retzefium_hoe", new Item.Properties().hoe(RETZEFIUM_TOOL_MATERIAL, -2.0F, -1.0F));
+
     private static final ResourceKey<net.minecraft.world.item.equipment.EquipmentAsset> RUBY_EQUIPMENT =
             ResourceKey.create(EquipmentAssets.ROOT_ID, Identifier.fromNamespaceAndPath(MOD_ID, "ruby"));
     private static final ArmorMaterial RUBY_ARMOR = new ArmorMaterial(
@@ -72,6 +88,30 @@ public class UltimateRetzefMod implements ModInitializer {
             new Item.Properties().humanoidArmor(RUBY_ARMOR, ArmorType.LEGGINGS));
     public static final Item RUBY_BOOTS = registerItem("ruby_boots",
             new Item.Properties().humanoidArmor(RUBY_ARMOR, ArmorType.BOOTS));
+
+    private static final ResourceKey<net.minecraft.world.item.equipment.EquipmentAsset> SAPPHIRE_EQUIPMENT =
+            ResourceKey.create(EquipmentAssets.ROOT_ID, Identifier.fromNamespaceAndPath(MOD_ID, "sapphire"));
+    private static final ArmorMaterial SAPPHIRE_ARMOR = new ArmorMaterial(
+            30, Map.of(ArmorType.BOOTS, 2, ArmorType.LEGGINGS, 6,
+            ArmorType.CHESTPLATE, 7, ArmorType.HELMET, 3),
+            16, SoundEvents.ARMOR_EQUIP_DIAMOND, 0.0F, 0.0F,
+            ItemTags.REPAIRS_DIAMOND_ARMOR, SAPPHIRE_EQUIPMENT);
+    public static final Item SAPPHIRE_HELMET = registerItem("sapphire_helmet", new Item.Properties().humanoidArmor(SAPPHIRE_ARMOR, ArmorType.HELMET));
+    public static final Item SAPPHIRE_CHESTPLATE = registerItem("sapphire_chestplate", new Item.Properties().humanoidArmor(SAPPHIRE_ARMOR, ArmorType.CHESTPLATE));
+    public static final Item SAPPHIRE_LEGGINGS = registerItem("sapphire_leggings", new Item.Properties().humanoidArmor(SAPPHIRE_ARMOR, ArmorType.LEGGINGS));
+    public static final Item SAPPHIRE_BOOTS = registerItem("sapphire_boots", new Item.Properties().humanoidArmor(SAPPHIRE_ARMOR, ArmorType.BOOTS));
+
+    private static final ResourceKey<net.minecraft.world.item.equipment.EquipmentAsset> RETZEFIUM_EQUIPMENT =
+            ResourceKey.create(EquipmentAssets.ROOT_ID, Identifier.fromNamespaceAndPath(MOD_ID, "retzefium"));
+    private static final ArmorMaterial RETZEFIUM_ARMOR = new ArmorMaterial(
+            36, Map.of(ArmorType.BOOTS, 3, ArmorType.LEGGINGS, 7,
+            ArmorType.CHESTPLATE, 8, ArmorType.HELMET, 3),
+            22, SoundEvents.ARMOR_EQUIP_NETHERITE, 0.1F, 0.1F,
+            ItemTags.REPAIRS_NETHERITE_ARMOR, RETZEFIUM_EQUIPMENT);
+    public static final Item RETZEFIUM_HELMET = registerItem("retzefium_helmet", new Item.Properties().humanoidArmor(RETZEFIUM_ARMOR, ArmorType.HELMET));
+    public static final Item RETZEFIUM_CHESTPLATE = registerItem("retzefium_chestplate", new Item.Properties().humanoidArmor(RETZEFIUM_ARMOR, ArmorType.CHESTPLATE));
+    public static final Item RETZEFIUM_LEGGINGS = registerItem("retzefium_leggings", new Item.Properties().humanoidArmor(RETZEFIUM_ARMOR, ArmorType.LEGGINGS));
+    public static final Item RETZEFIUM_BOOTS = registerItem("retzefium_boots", new Item.Properties().humanoidArmor(RETZEFIUM_ARMOR, ArmorType.BOOTS));
 
     public static final Block RUBY_ORE = registerBlock("ruby_ore",
             BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(3.0F, 3.0F).requiresCorrectToolForDrops());
@@ -131,12 +171,32 @@ public class UltimateRetzefMod implements ModInitializer {
             entries.accept(new ItemStack(RUBY_PICKAXE), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
             entries.accept(new ItemStack(SAPPHIRE_PICKAXE), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
             entries.accept(new ItemStack(RETZEFIUM_PICKAXE), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            entries.accept(new ItemStack(RUBY_SWORD), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            entries.accept(new ItemStack(RUBY_AXE), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            entries.accept(new ItemStack(RUBY_SHOVEL), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            entries.accept(new ItemStack(RUBY_HOE), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            entries.accept(new ItemStack(SAPPHIRE_SWORD), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            entries.accept(new ItemStack(SAPPHIRE_AXE), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            entries.accept(new ItemStack(SAPPHIRE_SHOVEL), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            entries.accept(new ItemStack(SAPPHIRE_HOE), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            entries.accept(new ItemStack(RETZEFIUM_SWORD), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            entries.accept(new ItemStack(RETZEFIUM_AXE), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            entries.accept(new ItemStack(RETZEFIUM_SHOVEL), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            entries.accept(new ItemStack(RETZEFIUM_HOE), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
         });
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.COMBAT).register(entries -> {
             entries.accept(new ItemStack(RUBY_HELMET), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
             entries.accept(new ItemStack(RUBY_CHESTPLATE), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
             entries.accept(new ItemStack(RUBY_LEGGINGS), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
             entries.accept(new ItemStack(RUBY_BOOTS), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            entries.accept(new ItemStack(SAPPHIRE_HELMET), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            entries.accept(new ItemStack(SAPPHIRE_CHESTPLATE), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            entries.accept(new ItemStack(SAPPHIRE_LEGGINGS), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            entries.accept(new ItemStack(SAPPHIRE_BOOTS), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            entries.accept(new ItemStack(RETZEFIUM_HELMET), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            entries.accept(new ItemStack(RETZEFIUM_CHESTPLATE), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            entries.accept(new ItemStack(RETZEFIUM_LEGGINGS), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            entries.accept(new ItemStack(RETZEFIUM_BOOTS), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
         });
     }
 

@@ -3,7 +3,7 @@ name: Build Ultimate Retzef Mod
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, "feature/2.0.0-major-update"]
 
 permissions:
   contents: read
