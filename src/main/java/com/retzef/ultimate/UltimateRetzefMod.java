@@ -3,7 +3,9 @@ package com.retzef.ultimate;
 import net.fabricmc.api.ModInitializer;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
@@ -16,26 +18,41 @@ public class UltimateRetzefMod implements ModInitializer {
     public static final String MOD_ID = "ultimate_retzef_mod";
     public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
-    public static final Item RUBY = registerItem("ruby", new Item(new Item.Properties()));
-    public static final Item SAPPHIRE = registerItem("sapphire", new Item(new Item.Properties()));
-    public static final Item RETZEFIUM = registerItem("retzefium", new Item(new Item.Properties()));
+    public static final Item RUBY = registerItem("ruby", new Item.Properties());
+    public static final Item SAPPHIRE = registerItem("sapphire", new Item.Properties());
+    public static final Item RETZEFIUM = registerItem("retzefium", new Item.Properties());
 
-    public static final Block RUBY_ORE = registerBlock("ruby_ore", new Block(BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(3.0F, 3.0F).requiresCorrectToolForDrops()));
-    public static final Block SAPPHIRE_ORE = registerBlock("sapphire_ore", new Block(BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(3.0F, 3.0F).requiresCorrectToolForDrops()));
-    public static final Block RETZEFIUM_ORE = registerBlock("retzefium_ore", new Block(BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(3.5F, 3.0F).requiresCorrectToolForDrops()));
+    public static final Block RUBY_ORE = registerBlock("ruby_ore",
+            BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(3.0F, 3.0F).requiresCorrectToolForDrops());
+    public static final Block SAPPHIRE_ORE = registerBlock("sapphire_ore",
+            BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(3.0F, 3.0F).requiresCorrectToolForDrops());
+    public static final Block RETZEFIUM_ORE = registerBlock("retzefium_ore",
+            BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(3.5F, 3.0F).requiresCorrectToolForDrops());
 
-    public static final Block RUBY_BLOCK = registerBlock("ruby_block", new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(5.0F, 6.0F).requiresCorrectToolForDrops()));
-    public static final Block SAPPHIRE_BLOCK = registerBlock("sapphire_block", new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLUE).strength(5.0F, 6.0F).requiresCorrectToolForDrops()));
-    public static final Block RETZEFIUM_BLOCK = registerBlock("retzefium_block", new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).strength(5.0F, 6.0F).requiresCorrectToolForDrops()));
+    public static final Block RUBY_BLOCK = registerBlock("ruby_block",
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(5.0F, 6.0F).requiresCorrectToolForDrops());
+    public static final Block SAPPHIRE_BLOCK = registerBlock("sapphire_block",
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLUE).strength(5.0F, 6.0F).requiresCorrectToolForDrops());
+    public static final Block RETZEFIUM_BLOCK = registerBlock("retzefium_block",
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).strength(5.0F, 6.0F).requiresCorrectToolForDrops());
 
-    private static Item registerItem(String name, Item item) {
-        return Registry.register(BuiltInRegistries.ITEM, Identifier.fromNamespaceAndPath(MOD_ID, name), item);
+    private static Item registerItem(String name, Item.Properties properties) {
+        Identifier id = Identifier.fromNamespaceAndPath(MOD_ID, name);
+        ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, id);
+        return Registry.register(BuiltInRegistries.ITEM, id, new Item(properties.setId(itemKey)));
     }
 
-    private static Block registerBlock(String name, Block block) {
+    private static Block registerBlock(String name, BlockBehaviour.Properties properties) {
         Identifier id = Identifier.fromNamespaceAndPath(MOD_ID, name);
+        ResourceKey<Block> blockKey = ResourceKey.create(Registries.BLOCK, id);
+        Block block = new Block(properties.setId(blockKey));
+
         Registry.register(BuiltInRegistries.BLOCK, id, block);
-        Registry.register(BuiltInRegistries.ITEM, id, new BlockItem(block, new Item.Properties()));
+
+        ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, id);
+        Item.Properties itemProperties = new Item.Properties().useBlockDescriptionPrefix().setId(itemKey);
+        Registry.register(BuiltInRegistries.ITEM, id, new BlockItem(block, itemProperties));
+
         return block;
     }
 
