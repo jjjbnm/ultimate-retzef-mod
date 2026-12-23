@@ -1,6 +1,8 @@
 package com.retzef.ultimate;
 
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
+import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -10,6 +12,8 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.levelgen.GenerationStep;
+import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import net.minecraft.world.level.material.MapColor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -46,18 +50,31 @@ public class UltimateRetzefMod implements ModInitializer {
         Identifier id = Identifier.fromNamespaceAndPath(MOD_ID, name);
         ResourceKey<Block> blockKey = ResourceKey.create(Registries.BLOCK, id);
         Block block = new Block(properties.setId(blockKey));
-
         Registry.register(BuiltInRegistries.BLOCK, id, block);
 
         ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, id);
         Item.Properties itemProperties = new Item.Properties().useBlockDescriptionPrefix().setId(itemKey);
         Registry.register(BuiltInRegistries.ITEM, id, new BlockItem(block, itemProperties));
-
         return block;
+    }
+
+    private static void addOreFeature(String name) {
+        ResourceKey<PlacedFeature> key = ResourceKey.create(
+                Registries.PLACED_FEATURE,
+                Identifier.fromNamespaceAndPath(MOD_ID, name)
+        );
+        BiomeModifications.addFeature(
+                BiomeSelectors.foundInOverworld(),
+                GenerationStep.Decoration.UNDERGROUND_ORES,
+                key
+        );
     }
 
     @Override
     public void onInitialize() {
-        LOGGER.info("Ultimate Retzef Mod loaded: Ruby, Sapphire and Retzefium are ready!");
+        addOreFeature("ruby_ore");
+        addOreFeature("sapphire_ore");
+        addOreFeature("retzefium_ore");
+        LOGGER.info("Ultimate Retzef Mod loaded: ores will now generate naturally in the Overworld!");
     }
 }
