@@ -25,6 +25,9 @@ import net.minecraft.world.item.equipment.ArmorMaterial;
 import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.item.equipment.EquipmentAssets;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.StairBlock;
+import net.minecraft.world.level.block.SlabBlock;
+import net.minecraft.world.level.block.WallBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.levelgen.GenerationStep;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
@@ -129,6 +132,36 @@ public class UltimateRetzefMod implements ModInitializer {
     public static final Block RETZEFIUM_BLOCK = registerBlock("retzefium_block",
             BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).strength(5.0F, 6.0F).requiresCorrectToolForDrops());
 
+    public static final Block RUBY_STAIRS = registerStairs("ruby_stairs", RUBY_BLOCK);
+    public static final Block RUBY_SLAB = registerSlab("ruby_slab", RUBY_BLOCK);
+    public static final Block RUBY_WALL = registerWall("ruby_wall", RUBY_BLOCK);
+    public static final Block SAPPHIRE_STAIRS = registerStairs("sapphire_stairs", SAPPHIRE_BLOCK);
+    public static final Block SAPPHIRE_SLAB = registerSlab("sapphire_slab", SAPPHIRE_BLOCK);
+    public static final Block SAPPHIRE_WALL = registerWall("sapphire_wall", SAPPHIRE_BLOCK);
+    public static final Block RETZEFIUM_STAIRS = registerStairs("retzefium_stairs", RETZEFIUM_BLOCK);
+    public static final Block RETZEFIUM_SLAB = registerSlab("retzefium_slab", RETZEFIUM_BLOCK);
+    public static final Block RETZEFIUM_WALL = registerWall("retzefium_wall", RETZEFIUM_BLOCK);
+
+    private static Block copyDecorativeBlock(String name, Block base, int type) {
+        Identifier id = Identifier.fromNamespaceAndPath(MOD_ID, name);
+        ResourceKey<Block> blockKey = ResourceKey.create(Registries.BLOCK, id);
+        BlockBehaviour.Properties properties = BlockBehaviour.Properties.ofFullCopy(base).setId(blockKey);
+        Block block = switch (type) {
+            case 0 -> new StairBlock(base.defaultBlockState(), properties);
+            case 1 -> new SlabBlock(properties);
+            default -> new WallBlock(properties);
+        };
+        Registry.register(BuiltInRegistries.BLOCK, id, block);
+        ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, id);
+        Registry.register(BuiltInRegistries.ITEM, id, new BlockItem(block,
+                new Item.Properties().useBlockDescriptionPrefix().setId(itemKey)));
+        return block;
+    }
+
+    private static Block registerStairs(String name, Block base) { return copyDecorativeBlock(name, base, 0); }
+    private static Block registerSlab(String name, Block base) { return copyDecorativeBlock(name, base, 1); }
+    private static Block registerWall(String name, Block base) { return copyDecorativeBlock(name, base, 2); }
+
     private static Item registerBundle(String name) {
         Identifier id = Identifier.fromNamespaceAndPath(MOD_ID, name);
         ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, id);
@@ -174,6 +207,15 @@ public class UltimateRetzefMod implements ModInitializer {
             entries.accept(new ItemStack(RUBY_BLOCK), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
             entries.accept(new ItemStack(SAPPHIRE_BLOCK), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
             entries.accept(new ItemStack(RETZEFIUM_BLOCK), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            entries.accept(new ItemStack(RUBY_STAIRS), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            entries.accept(new ItemStack(RUBY_SLAB), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            entries.accept(new ItemStack(RUBY_WALL), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            entries.accept(new ItemStack(SAPPHIRE_STAIRS), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            entries.accept(new ItemStack(SAPPHIRE_SLAB), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            entries.accept(new ItemStack(SAPPHIRE_WALL), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            entries.accept(new ItemStack(RETZEFIUM_STAIRS), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            entries.accept(new ItemStack(RETZEFIUM_SLAB), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            entries.accept(new ItemStack(RETZEFIUM_WALL), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
         });
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(entries -> {
             entries.accept(new ItemStack(RETZEF_POUCH), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);

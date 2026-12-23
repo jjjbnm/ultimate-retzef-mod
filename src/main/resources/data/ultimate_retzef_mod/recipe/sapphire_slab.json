@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "MMM"
+  ],
+  "key": {
+    "M": {
+      "item": "ultimate_retzef_mod:sapphire_block"
+    }
+  },
+  "result": {
+    "id": "ultimate_retzef_mod:sapphire_slab",
+    "count": 6
+  }
+}

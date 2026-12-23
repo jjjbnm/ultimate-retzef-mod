@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "ultimate_retzef_mod:block/retzefium_block",
+    "top": "ultimate_retzef_mod:block/retzefium_block",
+    "side": "ultimate_retzef_mod:block/retzefium_block",
+    "wall": "ultimate_retzef_mod:block/retzefium_block"
+  }
+}

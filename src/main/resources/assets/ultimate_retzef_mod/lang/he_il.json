@@ -35,5 +35,14 @@
   "item.ultimate_retzef_mod.retzefium_chestplate": "חזה רטזפיום",
   "item.ultimate_retzef_mod.retzefium_leggings": "מכנסיים רטזפיום",
   "item.ultimate_retzef_mod.retzefium_boots": "מגפיים רטזפיום",
-  "item.ultimate_retzef_mod.retzef_pouch": "תיק רטזפ"
+  "item.ultimate_retzef_mod.retzef_pouch": "תיק רטזפ",
+  "block.ultimate_retzef_mod.ruby_stairs": "מדרגות ruby",
+  "block.ultimate_retzef_mod.ruby_slab": "לוח ruby",
+  "block.ultimate_retzef_mod.ruby_wall": "קיר ruby",
+  "block.ultimate_retzef_mod.sapphire_stairs": "מדרגות sapphire",
+  "block.ultimate_retzef_mod.sapphire_slab": "לוח sapphire",
+  "block.ultimate_retzef_mod.sapphire_wall": "קיר sapphire",
+  "block.ultimate_retzef_mod.retzefium_stairs": "מדרגות retzefium",
+  "block.ultimate_retzef_mod.retzefium_slab": "לוח retzefium",
+  "block.ultimate_retzef_mod.retzefium_wall": "קיר retzefium"
 }

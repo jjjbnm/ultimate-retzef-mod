@@ -1,0 +1,14 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "ultimate_retzef_mod:block/ruby_slab"
+    },
+    "type=top": {
+      "model": "ultimate_retzef_mod:block/ruby_slab",
+      "x": 180
+    },
+    "type=double": {
+      "model": "ultimate_retzef_mod:block/ruby_block"
+    }
+  }
+}

@@ -35,5 +35,14 @@
   "item.ultimate_retzef_mod.retzefium_chestplate": "Retzefium Chestplate",
   "item.ultimate_retzef_mod.retzefium_leggings": "Retzefium Leggings",
   "item.ultimate_retzef_mod.retzefium_boots": "Retzefium Boots",
-  "item.ultimate_retzef_mod.retzef_pouch": "Retzef Pouch"
+  "item.ultimate_retzef_mod.retzef_pouch": "Retzef Pouch",
+  "block.ultimate_retzef_mod.ruby_stairs": "Ruby Stairs",
+  "block.ultimate_retzef_mod.ruby_slab": "Ruby Slab",
+  "block.ultimate_retzef_mod.ruby_wall": "Ruby Wall",
+  "block.ultimate_retzef_mod.sapphire_stairs": "Sapphire Stairs",
+  "block.ultimate_retzef_mod.sapphire_slab": "Sapphire Slab",
+  "block.ultimate_retzef_mod.sapphire_wall": "Sapphire Wall",
+  "block.ultimate_retzef_mod.retzefium_stairs": "Retzefium Stairs",
+  "block.ultimate_retzef_mod.retzefium_slab": "Retzefium Slab",
+  "block.ultimate_retzef_mod.retzefium_wall": "Retzefium Wall"
 }

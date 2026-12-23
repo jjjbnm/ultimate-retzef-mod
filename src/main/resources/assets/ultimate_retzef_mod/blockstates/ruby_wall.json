@@ -1,0 +1,9 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "ultimate_retzef_mod:block/ruby_wall"
+      }
+    }
+  ]
+}

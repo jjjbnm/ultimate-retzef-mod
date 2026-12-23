@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "MMM",
+    "MMM"
+  ],
+  "key": {
+    "M": {
+      "item": "ultimate_retzef_mod:retzefium_block"
+    }
+  },
+  "result": {
+    "id": "ultimate_retzef_mod:retzefium_wall",
+    "count": 6
+  }
+}
