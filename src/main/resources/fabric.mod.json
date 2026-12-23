@@ -1,19 +1,12 @@
 {
   "schemaVersion": 1,
-  "id": "ultimate-retzef-mod",
+  "id": "ultimate_retzef_mod",
   "version": "${version}",
   "name": "Ultimate Retzef Mod",
-  "description": "A vanilla-style expansion adding Ruby, Sapphire and Retzefium.",
+  "description": "A vanilla-style expansion adding Ruby, Sapphire and Retzefium to Minecraft.",
   "authors": ["Retzef Studio"],
   "license": "MIT",
   "environment": "*",
-  "entrypoints": {
-    "main": ["com.retzef.ultimate.UltimateRetzefMod"]
-  },
-  "depends": {
-    "fabricloader": ">=0.18.1",
-    "minecraft": "~1.21.11",
-    "java": ">=21",
-    "fabric-api": "*"
-  }
+  "entrypoints": { "main": ["com.retzef.ultimate.UltimateRetzefMod"] },
+  "depends": { "fabricloader": ">=0.18.0", "minecraft": "~1.21.11", "java": ">=21", "fabric-api": "*" }
 }
