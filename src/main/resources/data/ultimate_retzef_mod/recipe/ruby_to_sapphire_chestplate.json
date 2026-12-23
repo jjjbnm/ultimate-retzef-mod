@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": {
+    "item": "minecraft:netherite_upgrade_smithing_template"
+  },
+  "base": {
+    "item": "ultimate_retzef_mod:ruby_chestplate"
+  },
+  "addition": {
+    "item": "ultimate_retzef_mod:sapphire"
+  },
+  "result": {
+    "id": "ultimate_retzef_mod:sapphire_chestplate"
+  }
+}

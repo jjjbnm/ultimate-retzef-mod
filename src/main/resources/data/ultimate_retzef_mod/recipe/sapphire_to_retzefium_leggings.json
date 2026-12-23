@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": {
+    "item": "minecraft:netherite_upgrade_smithing_template"
+  },
+  "base": {
+    "item": "ultimate_retzef_mod:sapphire_leggings"
+  },
+  "addition": {
+    "item": "ultimate_retzef_mod:retzefium"
+  },
+  "result": {
+    "id": "ultimate_retzef_mod:retzefium_leggings"
+  }
+}
