@@ -1,5 +1,6 @@
 package com.retzef.ultimate;
 
+import java.util.Map;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
@@ -8,8 +9,13 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.equipment.ArmorMaterial;
+import net.minecraft.world.item.equipment.ArmorType;
+import net.minecraft.world.item.equipment.EquipmentAssets;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.levelgen.GenerationStep;
@@ -25,6 +31,25 @@ public class UltimateRetzefMod implements ModInitializer {
     public static final Item RUBY = registerItem("ruby", new Item.Properties());
     public static final Item SAPPHIRE = registerItem("sapphire", new Item.Properties());
     public static final Item RETZEFIUM = registerItem("retzefium", new Item.Properties());
+
+    // Ruby armor is stronger than iron but remains below diamond.
+    private static final ResourceKey<net.minecraft.world.item.equipment.EquipmentAsset> RUBY_EQUIPMENT =
+            ResourceKey.create(EquipmentAssets.ROOT_ID, Identifier.fromNamespaceAndPath(MOD_ID, "ruby"));
+    private static final ArmorMaterial RUBY_ARMOR = new ArmorMaterial(
+            25, Map.of(ArmorType.BOOTS, 2, ArmorType.LEGGINGS, 5,
+            ArmorType.CHESTPLATE, 6, ArmorType.HELMET, 2),
+            12, SoundEvents.ARMOR_EQUIP_DIAMOND, 0.0F, 0.0F,
+            ItemTags.REPAIRS_IRON_ARMOR, RUBY_EQUIPMENT
+    );
+
+    public static final Item RUBY_HELMET = registerItem("ruby_helmet",
+            new Item.Properties().humanoidArmor(RUBY_ARMOR, ArmorType.HELMET));
+    public static final Item RUBY_CHESTPLATE = registerItem("ruby_chestplate",
+            new Item.Properties().humanoidArmor(RUBY_ARMOR, ArmorType.CHESTPLATE));
+    public static final Item RUBY_LEGGINGS = registerItem("ruby_leggings",
+            new Item.Properties().humanoidArmor(RUBY_ARMOR, ArmorType.LEGGINGS));
+    public static final Item RUBY_BOOTS = registerItem("ruby_boots",
+            new Item.Properties().humanoidArmor(RUBY_ARMOR, ArmorType.BOOTS));
 
     public static final Block RUBY_ORE = registerBlock("ruby_ore",
             BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(3.0F, 3.0F).requiresCorrectToolForDrops());
@@ -51,7 +76,6 @@ public class UltimateRetzefMod implements ModInitializer {
         ResourceKey<Block> blockKey = ResourceKey.create(Registries.BLOCK, id);
         Block block = new Block(properties.setId(blockKey));
         Registry.register(BuiltInRegistries.BLOCK, id, block);
-
         ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, id);
         Item.Properties itemProperties = new Item.Properties().useBlockDescriptionPrefix().setId(itemKey);
         Registry.register(BuiltInRegistries.ITEM, id, new BlockItem(block, itemProperties));
@@ -59,15 +83,10 @@ public class UltimateRetzefMod implements ModInitializer {
     }
 
     private static void addOreFeature(String name) {
-        ResourceKey<PlacedFeature> key = ResourceKey.create(
-                Registries.PLACED_FEATURE,
-                Identifier.fromNamespaceAndPath(MOD_ID, name)
-        );
-        BiomeModifications.addFeature(
-                BiomeSelectors.foundInOverworld(),
-                GenerationStep.Decoration.UNDERGROUND_ORES,
-                key
-        );
+        ResourceKey<PlacedFeature> key = ResourceKey.create(Registries.PLACED_FEATURE,
+                Identifier.fromNamespaceAndPath(MOD_ID, name));
+        BiomeModifications.addFeature(BiomeSelectors.foundInOverworld(),
+                GenerationStep.Decoration.UNDERGROUND_ORES, key);
     }
 
     @Override
@@ -75,6 +94,6 @@ public class UltimateRetzefMod implements ModInitializer {
         addOreFeature("ruby_ore");
         addOreFeature("sapphire_ore");
         addOreFeature("retzefium_ore");
-        LOGGER.info("Ultimate Retzef Mod loaded: ores will now generate naturally in the Overworld!");
+        LOGGER.info("Ultimate Retzef Mod loaded: ores and Ruby armor registered!");
     }
 }
