@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "ultimate_retzef_mod:retzefium"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "ultimate_retzef_mod:retzefium"
+      }
+    ]
+  }
+}
