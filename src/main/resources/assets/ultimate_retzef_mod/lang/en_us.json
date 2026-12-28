@@ -14,5 +14,8 @@
   "block.ultimate_retzef_mod.retzefium_ore": "Retzefium Ore",
   "block.ultimate_retzef_mod.ruby_block": "Ruby Block",
   "block.ultimate_retzef_mod.sapphire_block": "Sapphire Block",
-  "block.ultimate_retzef_mod.retzefium_block": "Retzefium Block"
+  "block.ultimate_retzef_mod.retzefium_block": "Retzefium Block",
+  "block.ultimate_retzef_mod.deepslate_ruby_ore": "Deepslate Ruby Ore",
+  "block.ultimate_retzef_mod.deepslate_sapphire_ore": "Deepslate Sapphire Ore",
+  "block.ultimate_retzef_mod.deepslate_retzefium_ore": "Deepslate Retzefium Ore"
 }

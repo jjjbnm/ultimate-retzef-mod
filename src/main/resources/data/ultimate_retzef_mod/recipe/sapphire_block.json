@@ -7,9 +7,7 @@
     "GGG"
   ],
   "key": {
-    "G": {
-      "item": "ultimate_retzef_mod:sapphire"
-    }
+    "G": "ultimate_retzef_mod:sapphire"
   },
   "result": {
     "id": "ultimate_retzef_mod:sapphire_block",

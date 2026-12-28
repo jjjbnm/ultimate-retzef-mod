@@ -7,9 +7,7 @@
     "GGG"
   ],
   "key": {
-    "G": {
-      "item": "ultimate_retzef_mod:retzefium"
-    }
+    "G": "ultimate_retzef_mod:retzefium"
   },
   "result": {
     "id": "ultimate_retzef_mod:retzefium_block",

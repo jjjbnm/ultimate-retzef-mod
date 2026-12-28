@@ -14,5 +14,8 @@
   "block.ultimate_retzef_mod.retzefium_ore": "עפרת רטזפיום",
   "block.ultimate_retzef_mod.ruby_block": "בלוק אודם",
   "block.ultimate_retzef_mod.sapphire_block": "בלוק ספיר",
-  "block.ultimate_retzef_mod.retzefium_block": "בלוק רטזפיום"
+  "block.ultimate_retzef_mod.retzefium_block": "בלוק רטזפיום",
+  "block.ultimate_retzef_mod.deepslate_ruby_ore": "עפרת אודם בלוח צפחה עמוקה",
+  "block.ultimate_retzef_mod.deepslate_sapphire_ore": "עפרת ספיר בלוח צפחה עמוקה",
+  "block.ultimate_retzef_mod.deepslate_retzefium_ore": "עפרת רטזפיום בלוח צפחה עמוקה"
 }

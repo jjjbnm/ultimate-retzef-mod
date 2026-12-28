@@ -80,6 +80,13 @@ public class UltimateRetzefMod implements ModInitializer {
     public static final Block RETZEFIUM_ORE = registerBlock("retzefium_ore",
             BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(4.5F, 3.0F).requiresCorrectToolForDrops());
 
+    public static final Block DEEPSLATE_RUBY_ORE = registerBlock("deepslate_ruby_ore",
+            BlockBehaviour.Properties.of().mapColor(MapColor.DEEPSLATE).strength(4.5F, 3.0F).requiresCorrectToolForDrops());
+    public static final Block DEEPSLATE_SAPPHIRE_ORE = registerBlock("deepslate_sapphire_ore",
+            BlockBehaviour.Properties.of().mapColor(MapColor.DEEPSLATE).strength(5.0F, 3.0F).requiresCorrectToolForDrops());
+    public static final Block DEEPSLATE_RETZEFIUM_ORE = registerBlock("deepslate_retzefium_ore",
+            BlockBehaviour.Properties.of().mapColor(MapColor.DEEPSLATE).strength(6.0F, 3.0F).requiresCorrectToolForDrops());
+
     public static final Block RUBY_BLOCK = registerBlock("ruby_block",
             BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(5.0F, 6.0F).requiresCorrectToolForDrops());
     public static final Block SAPPHIRE_BLOCK = registerBlock("sapphire_block",
@@ -121,6 +128,9 @@ public class UltimateRetzefMod implements ModInitializer {
             entries.accept(new ItemStack(RUBY_ORE), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
             entries.accept(new ItemStack(SAPPHIRE_ORE), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
             entries.accept(new ItemStack(RETZEFIUM_ORE), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            entries.accept(new ItemStack(DEEPSLATE_RUBY_ORE), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            entries.accept(new ItemStack(DEEPSLATE_SAPPHIRE_ORE), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            entries.accept(new ItemStack(DEEPSLATE_RETZEFIUM_ORE), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
         });
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.BUILDING_BLOCKS).register(entries -> {
             entries.accept(new ItemStack(RUBY_BLOCK), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
@@ -146,6 +156,6 @@ public class UltimateRetzefMod implements ModInitializer {
         addOreFeature("ruby_ore");
         addOreFeature("sapphire_ore");
         addOreFeature("retzefium_ore");
-        LOGGER.info("Ultimate Retzef Mod 1.1.0 loaded: ores, recipes, creative tabs, custom pickaxes and Ruby armor!");
+        LOGGER.info("Ultimate Retzef Mod loaded with stone and deepslate gem ores.");
     }
 }
