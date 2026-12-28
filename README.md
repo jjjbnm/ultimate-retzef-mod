@@ -2,6 +2,10 @@
 
 A vanilla-style Fabric expansion for Minecraft Java 1.21.11. Explore the Overworld for Ruby, Sapphire and Retzefium, craft storage blocks and pickaxes, and make a full set of Ruby armor.
 
+## Version 1.2.1
+
+- Deepslate ores now use deepslate sounds for mining and footsteps.
+
 ## Version 1.2.0
 
 - Ruby, Sapphire and Retzefium now have separate deepslate ore variants in the deep Overworld.

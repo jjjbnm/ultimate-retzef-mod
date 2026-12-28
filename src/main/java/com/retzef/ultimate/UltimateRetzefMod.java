@@ -24,6 +24,7 @@ import net.minecraft.world.item.equipment.ArmorMaterial;
 import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.item.equipment.EquipmentAssets;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.levelgen.GenerationStep;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
@@ -81,11 +82,11 @@ public class UltimateRetzefMod implements ModInitializer {
             BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(4.5F, 3.0F).requiresCorrectToolForDrops());
 
     public static final Block DEEPSLATE_RUBY_ORE = registerBlock("deepslate_ruby_ore",
-            BlockBehaviour.Properties.of().mapColor(MapColor.DEEPSLATE).strength(4.5F, 3.0F).requiresCorrectToolForDrops());
+            BlockBehaviour.Properties.of().mapColor(MapColor.DEEPSLATE).sound(SoundType.DEEPSLATE).strength(4.5F, 3.0F).requiresCorrectToolForDrops());
     public static final Block DEEPSLATE_SAPPHIRE_ORE = registerBlock("deepslate_sapphire_ore",
-            BlockBehaviour.Properties.of().mapColor(MapColor.DEEPSLATE).strength(5.0F, 3.0F).requiresCorrectToolForDrops());
+            BlockBehaviour.Properties.of().mapColor(MapColor.DEEPSLATE).sound(SoundType.DEEPSLATE).strength(5.0F, 3.0F).requiresCorrectToolForDrops());
     public static final Block DEEPSLATE_RETZEFIUM_ORE = registerBlock("deepslate_retzefium_ore",
-            BlockBehaviour.Properties.of().mapColor(MapColor.DEEPSLATE).strength(6.0F, 3.0F).requiresCorrectToolForDrops());
+            BlockBehaviour.Properties.of().mapColor(MapColor.DEEPSLATE).sound(SoundType.DEEPSLATE).strength(6.0F, 3.0F).requiresCorrectToolForDrops());
 
     public static final Block RUBY_BLOCK = registerBlock("ruby_block",
             BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(5.0F, 6.0F).requiresCorrectToolForDrops());

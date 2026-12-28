@@ -74,3 +74,10 @@ test('recipes use current ingredient syntax and reference registered items', () 
     assert.ok(items.includes(recipe.result.id.slice(namespace.length + 1)), file);
   }
 });
+
+test('deepslate ores use deepslate sounds', () => {
+  for (const material of materials) {
+    const registration = 'registerBlock("deepslate_' + material + '_ore",\n            BlockBehaviour.Properties.of().mapColor(MapColor.DEEPSLATE).sound(SoundType.DEEPSLATE)';
+    assert.ok(source.includes(registration), material);
+  }
+});
