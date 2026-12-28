@@ -7,9 +7,7 @@
     "RRR"
   ],
   "key": {
-    "R": {
-      "item": "ultimate_retzef_mod:ruby"
-    }
+    "R": "ultimate_retzef_mod:ruby"
   },
   "result": {
     "id": "ultimate_retzef_mod:ruby_chestplate",

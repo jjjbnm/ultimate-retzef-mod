@@ -6,6 +6,9 @@
     "ultimate_retzef_mod:retzefium_ore",
     "ultimate_retzef_mod:ruby_block",
     "ultimate_retzef_mod:sapphire_block",
-    "ultimate_retzef_mod:retzefium_block"
+    "ultimate_retzef_mod:retzefium_block",
+    "ultimate_retzef_mod:deepslate_ruby_ore",
+    "ultimate_retzef_mod:deepslate_sapphire_ore",
+    "ultimate_retzef_mod:deepslate_retzefium_ore"
   ]
 }

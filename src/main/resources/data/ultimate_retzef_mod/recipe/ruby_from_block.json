@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "ultimate_retzef_mod:ruby_block"
-    }
+    "ultimate_retzef_mod:ruby_block"
   ],
   "result": {
     "id": "ultimate_retzef_mod:ruby",
